@@ -1,0 +1,69 @@
+<svg width="680" height="500" viewBox="0 0 680 500" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+<rect width="680" height="500" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#555555" stroke-width="1.5"/>
+</marker>
+</defs>
+
+<!-- Merchant sends request -->
+<rect x="200" y="20" width="280" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<text x="340" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#263238">Merchant sends request</text>
+<text x="340" y="55" text-anchor="middle" font-size="11" fill="#546e7a">POST /payments</text>
+
+<line x1="340" y1="64" x2="340" y2="94" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Validate -->
+<rect x="200" y="94" width="280" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<text x="340" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#263238">Validate request fields</text>
+<text x="340" y="129" text-anchor="middle" font-size="11" fill="#546e7a">Card, expiry, currency, amount</text>
+
+<path d="M340 138 L340 158 L170 158 L170 178" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M340 138 L340 158 L510 158 L510 178" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Rejected -->
+<rect x="60" y="178" width="220" height="56" rx="8" fill="#fbe9e7" stroke="#ff8a65"/>
+<text x="170" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#bf360c">Rejected</text>
+<text x="170" y="218" text-anchor="middle" font-size="11" fill="#d84315">No bank call made</text>
+
+<!-- Call bank -->
+<rect x="400" y="178" width="220" height="56" rx="8" fill="#e0f2f1" stroke="#4db6ac"/>
+<text x="510" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#00695c">Call bank simulator</text>
+<text x="510" y="218" text-anchor="middle" font-size="11" fill="#00897b">Forwards to acquiring bank</text>
+
+<path d="M510 234 L510 260 L145 260 L145 290" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M510 234 L510 290" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M510 234 L510 260 L525 260 L525 290" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Authorized -->
+<rect x="60" y="290" width="170" height="56" rx="8" fill="#e0f2f1" stroke="#4db6ac"/>
+<text x="145" y="312" text-anchor="middle" font-size="13" font-weight="bold" fill="#00695c">Authorized</text>
+<text x="145" y="330" text-anchor="middle" font-size="11" fill="#00897b">authorized: true</text>
+
+<!-- Declined -->
+<rect x="250" y="290" width="170" height="56" rx="8" fill="#fff8e1" stroke="#ffb300"/>
+<text x="335" y="312" text-anchor="middle" font-size="13" font-weight="bold" fill="#8d6e00">Declined</text>
+<text x="335" y="330" text-anchor="middle" font-size="11" fill="#a17c00">authorized: false</text>
+
+<!-- Unavailable -->
+<rect x="440" y="290" width="170" height="56" rx="8" fill="#ffebee" stroke="#e57373"/>
+<text x="525" y="312" text-anchor="middle" font-size="13" font-weight="bold" fill="#b71c1c">Unavailable</text>
+<text x="525" y="330" text-anchor="middle" font-size="11" fill="#c62828">Bank returns 503</text>
+
+<path d="M145 346 L145 370 L270 370 L270 390" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 346 L335 370 L270 370 L270 390" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="525" y1="346" x2="525" y2="390" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Persist and return -->
+<rect x="100" y="390" width="340" height="56" rx="8" fill="#e0f2f1" stroke="#4db6ac"/>
+<text x="270" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#00695c">Persist and return 201</text>
+<text x="270" y="430" text-anchor="middle" font-size="11" fill="#00897b">Save payment, respond to merchant</text>
+
+<!-- 503 no persist -->
+<rect x="450" y="390" width="160" height="56" rx="8" fill="#ffebee" stroke="#e57373"/>
+<text x="530" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#b71c1c">Return 503</text>
+<text x="530" y="430" text-anchor="middle" font-size="11" fill="#c62828">No payment saved</text>
+
+<!-- Legend -->
+<text x="20" y="480" font-size="10" fill="#607d8b">Gray = processing step   Teal = success/valid path   Amber = declined   Coral = rejected   Red = bank error</text>
+</svg>
