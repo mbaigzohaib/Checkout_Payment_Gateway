@@ -4,6 +4,8 @@ import com.checkout.payment.gateway.validation.ValidExpiry;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.checkout.payment.gateway.validation.StrictIntegerDeserializer;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -34,6 +36,7 @@ public class PaymentRequest implements Serializable {
   @Schema(description = "Amount in minor currency unit, e.g. 1050 = $10.50", example = "1050")
   @NotNull(message = "amount is required")
   @Min(value = 1, message = "amount must be a positive integer")
+  @JsonDeserialize(using = StrictIntegerDeserializer.class)
   private Integer amount;
   @Schema(description = "Card verification value", example = "123")
   @NotBlank(message = "cvv is required")
